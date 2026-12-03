@@ -42,7 +42,7 @@
   .presets{text-align:center;margin-top:10px}
   .presets button{font:inherit;font-size:.95rem;font-weight:bold;border:0;background:#4a90e2;color:#fff;border-radius:12px;padding:8px 14px;margin:3px;cursor:pointer;box-shadow:0 3px 0 #2c5f9e}
   .presets button:active{transform:translateY(2px);box-shadow:0 1px 0 #2c5f9e}
-  .grid{display:grid;grid-template-columns:1.3fr 1fr;gap:14px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
   canvas{width:100%;height:auto;display:block;border-radius:14px;background:#eaf6ff}
   .mini{font-size:.86rem;color:#445;margin-top:8px;text-align:left;line-height:1.9}
   .mini span.k{display:inline-block;width:13px;height:13px;border-radius:50%;margin:0 6px -2px 0;vertical-align:baseline}
@@ -56,7 +56,7 @@
   .nums div{flex:1;background:#f4f6fb;border-radius:12px;padding:6px;text-align:center}
   .nums small{display:block;font-size:.75rem;color:#667}
   .nums b{font-size:1.3rem}
-  .box{background:#fff3c4;border-radius:20px;padding:12px 18px}
+  .box{margin-top:14px;background:#fff3c4;border-radius:20px;padding:12px 18px}
   .box ul{margin:6px 0 0;padding-left:0;list-style:none}
   .box li{margin:6px 0}
   .dot{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:8px;vertical-align:-1px}
@@ -66,7 +66,7 @@
 <body>
 <div class="wrap">
   <h1>Kémiai kötések – elektronegativitások alapján</h1>
-  <p class="intro">Két atom összekapcsolódik. Az <b>elektronok</b> (apró pöttyök) közéjük kerülnek. Melyik atom vonzza erősebben őket? Válassz két elemet a <b>periódusos rendszerből</b>, és nézd meg!</p>
+  <p class="intro">Válassz két elemet a <b>periódusos rendszerből</b>, és nézd meg, milyen kötés alakul ki közöttük az elektronegativitások különbsége alapján!</p>
 
   <div class="card">
     <div class="slots">
@@ -76,39 +76,25 @@
     </div>
     <div class="hint" id="hint">Kattints egy elemre a táblázatban!</div>
     <div class="ptwrap"><div class="pt" id="pt"></div></div>
-    <div class="pnote">Csak a főcsoportok elemei szerepelnek. A főcsoport száma megegyezik a külső (vegyérték) elektronok számával (a héliumnál 2).</div>
     <div class="legend">
       <span>gyengén vonzza az elektronokat</span><div class="grad"></div><span>erősen vonzza az elektronokat</span>
     </div>
-    <div class="trend">Figyeld meg: a táblázatban <b>jobbra</b> és <b>felfelé</b> haladva egyre <b>erősebb</b> az elektronvonzó erő. A <b>fluoré (F)</b> a legerősebb, a <b>céziumé (Cs)</b> és a <b>franciumé (Fr)</b> a leggyengébb!</div>
-    <div class="presets" id="presets"></div>
   </div>
 
   <div class="grid">
     <div class="card">
-      <canvas id="atoms" width="560" height="350"></canvas>
-      <div class="mini">
-        <span class="k k1"></span>párban álló saját elektron (nem mozog, a kötésben nem vesz részt)<br>
-        <span class="k k3"></span><b>szabad (párosítatlan) elektron</b> – még képes kötést kialakítani<br>
-        <span class="k k2"></span>közös vagy átvett elektron<br>
-        <span class="k k4"></span>üres hely: innen költözött el az elektron (ionos kötésnél)<br>
-        Cél: minden atom a <b>nemesgázok</b> teli külső héját szeretné elérni (<b>8</b> elektron, a hidrogénnél és héliumnál <b>2</b>).
+      <span class="badge" id="badge">–</span>
+      <div class="nums">
+        <div><small>1. atom húzóereje</small><b id="enA">–</b></div>
+        <div><small>2. atom húzóereje</small><b id="enB">–</b></div>
+        <div><small>Különbség</small><b id="dEN">–</b></div>
       </div>
+      <canvas id="bar" width="420" height="96" style="background:#fff"></canvas>
     </div>
-    <div>
-      <div class="card">
-        <span class="badge" id="badge">–</span>
-        <div id="mondd"></div>
-        <div class="nums">
-          <div><small>1. atom húzóereje</small><b id="enA">–</b></div>
-          <div><small>2. atom húzóereje</small><b id="enB">–</b></div>
-          <div><small>Különbség</small><b id="dEN">–</b></div>
-        </div>
-        <canvas id="bar" width="420" height="96" style="background:#fff"></canvas>
-        <div class="pnote" style="margin-top:14px"><b>Elektronegativitás-háromszög</b> (van Arkel–Ketelaar)</div>
-        <canvas id="tri" width="420" height="350" style="background:#fff;margin-top:6px"></canvas>
-        <div class="pnote">A színek <b>folyamatosan mennek át egymásba</b>: a kötéstípusok között nincs éles határ, a legtöbb kötés átmeneti jellegű (pl. egy kicsit ionos is lehet egy kovalens kötés). A <b>nagy pont</b> a kiválasztott párod: vízszintesen az <b>átlagos</b> elektronegativitása (EN átl.), függőlegesen a <b>különbség</b> (ΔEN) látszik. Bal alsó sarok: fémes, jobb alsó: kovalens (felfelé haladva egyre polárisabb), felül: ionos.</div>
-      </div>
+    <div class="card">
+      <div class="pnote" style="margin:0 0 6px"><b>Elektronegativitás-háromszög</b></div>
+      <canvas id="tri" width="420" height="350" style="background:#fff"></canvas>
+      <div class="pnote">A nagy pont a kiválasztott párod.</div>
     </div>
   </div>
 
@@ -206,20 +192,12 @@
   document.getElementById('slotA').onclick = () => { active = 'A'; update(); };
   document.getElementById('slotB').onclick = () => { active = 'B'; update(); };
 
-  const PRE = [['H','H'],['O','O'],['N','N'],['H','Cl'],['C','O'],['Na','Cl'],['Mg','O'],['Mg','Cl'],['Al','F'],['Na','O'],['Al','O'],['Na','K']];
-  const pe = document.getElementById('presets');
-  pe.appendChild(Object.assign(document.createElement('div'), {textContent:'Vagy próbálj ki egy kész párost:', style:'font-size:.9rem;color:#667;margin-bottom:2px'}));
-  for (const [a,b] of PRE){
-    const x = document.createElement('button'); x.textContent = `${a} + ${b}`;
-    x.onclick = () => { A = EL[a]; B = EL[b]; active = 'A'; update(); }; pe.appendChild(x);
-  }
-
   // ---------- Rajzolás ----------
   function setup(id){
     const c = document.getElementById(id), r = window.devicePixelRatio || 1, w = c.width, h = c.height;
     c.width = w*r; c.height = h*r; const ctx = c.getContext('2d'); ctx.scale(r, r); return {ctx, w, h};
   }
-  const AT = setup('atoms'), BAR = setup('bar'), TRI = setup('tri');
+  const BAR = setup('bar'), TRI = setup('tri');
   const smooth = v => { v = Math.max(0, Math.min(1, v)); return v*v*(3-2*v); };
   const lerp = (a,b,t) => a + (b-a)*t;
 
@@ -240,354 +218,6 @@
   // oldalak: 0 = kívül, 1 = fent, 2 = lent, 3 = a másik atom felé (kötés felőli oldal)
   const SIDE_SINGLE = [3, 1, 2, 0];   // előbb egyesével töltjük az oldalakat (ezek a párosítatlan elektronok)
   const SIDE_PAIR = [0, 1, 2, 3];     // utána párosítunk
-  function layout(n){
-    const c = [0, 0, 0, 0]; let left = n;
-    for (const s of SIDE_SINGLE) if (left > 0){ c[s] = 1; left--; }
-    for (const s of SIDE_PAIR) if (left > 0 && c[s] < 2){ c[s]++; left--; }
-    return c;
-  }
-  function covSpec(val){                         // kovalens kötés: az 1 kötő elektron a közös párba megy
-    const c = layout(val); if (c[3] > 0) c[3]--;
-    const spec = [];
-    for (let s = 0; s < 4; s++) for (let k = 0; k < c[s]; k++) spec.push({side:s, slot:k, tot:c[s], kind: c[s] === 2 ? 'paired' : 'free'});
-    return spec;
-  }
-  function ionSpecLo(lo, nT){                    // vonzóbb atomnak adó atom: üres helyek (ghost) + megmaradt szabad elektronok
-    const nat = layout(lo.val), rc = [0, 0, 0, 0]; let left = nT;
-    for (const s of SIDE_SINGLE) while (left > 0 && rc[s] < nat[s]){ rc[s]++; left--; }
-    const spec = [];
-    for (let s = 0; s < 4; s++) for (let k = 0; k < nat[s]; k++){
-      const remain = nat[s] - rc[s];
-      spec.push({side:s, slot:k, tot:nat[s], kind: k >= remain ? 'ghost' : (remain === 2 ? 'paired' : 'free')});
-    }
-    return spec;
-  }
-  function ionSpecHi(hi, nT){                    // felvevő atom: saját elektronok + beérkező elektronok
-    const hn = layout(hi.val), hc = hn.slice();
-    for (let k = 0; k < nT; k++){
-      let s = [3, 2, 1, 0].find(x => hc[x] === 1); if (s == null) s = [3, 2, 1, 0].find(x => hc[x] === 0);
-      if (s == null) break; hc[s]++;
-    }
-    const spec = [];
-    for (let s = 0; s < 4; s++) for (let k = 0; k < hc[s]; k++)
-      spec.push({side:s, slot:k, tot:hc[s], kind: k >= hn[s] ? 'incoming' : (hc[s] === 2 ? 'paired' : 'free')});
-    return spec;
-  }
-  const freeCnt = spec => spec.filter(s => s.kind === 'free').length;
-
-  // Visszaadja a rajzolandó elektronok adatait. null = nem alkalmazható (fém).
-  function octetInfo(){
-    if (info.type === 'fem' || A.val == null || B.val == null) return null;
-    const hi = A.en >= B.en ? A : B, lo = hi === A ? B : A;
-    if (info.type === 'ionos'){
-      const need = target(hi) - hi.val;               // ennyit vesz fel a vonzóbb atom
-      const nT = Math.min(lo.val, need);              // ennyi elektron költözik át
-      if (nT < 1) return null;
-      const g = gcd(lo.val, need), nLo = need/g, nHi = lo.val/g;      // pl. Mg + Cl: 1 Mg és 2 Cl
-      return {mode:'ion', hi, lo, nT, need, restLo: lo.val - nT, hiMissing: need - nT, nLo, nHi, multi: nLo + nHi > 2 && nLo + nHi <= 6};
-    }
-    return {mode:'cov', sA: Math.max(0, A.val - 1), sB: Math.max(0, B.val - 1)};  // mindkét atom 1-1 elektronja közös
-  }
-  function atomSpec(side, oc){
-    const e = side === 'A' ? A : B;
-    if (oc.mode === 'cov') return covSpec(e.val);
-    const isHi = (side === 'A') === (A.en >= B.en);
-    return isHi ? ionSpecHi(oc.hi, oc.nT) : ionSpecLo(oc.lo, oc.nT);
-  }
-
-  const SIDE_ANG = inAng => [inAng + Math.PI, -Math.PI/2, Math.PI/2, inAng];
-  function sidePos(cx, cy, r, inAng, side, slot, tot){
-    const th = SIDE_ANG(inAng)[side], R = r + 9, off = tot === 1 ? 0 : (slot ? 5.5 : -5.5);
-    return [cx + R*Math.cos(th) - off*Math.sin(th), cy + R*Math.sin(th) + off*Math.cos(th)];
-  }
-
-  function drawDot(ctx, x, y, kind, t){
-    if (kind === 'ghost'){
-      ctx.setLineDash([2, 2]); ctx.beginPath(); ctx.arc(x, y, 4.8, 0, 7); ctx.strokeStyle = '#8a93a8'; ctx.lineWidth = 1.6; ctx.stroke(); ctx.setLineDash([]); return;
-    }
-    if (kind === 'free'){
-      const pu = .5 + .5*Math.sin(t/260);
-      ctx.beginPath(); ctx.arc(x, y, 7.5 + pu*2.5, 0, 7); ctx.strokeStyle = `rgba(255,196,0,${.3 + .4*pu})`; ctx.lineWidth = 2; ctx.stroke();
-      ctx.beginPath(); ctx.arc(x, y, 4.8, 0, 7); ctx.fillStyle = '#ffc400'; ctx.fill(); ctx.strokeStyle = '#2b2d42'; ctx.lineWidth = 1.3; ctx.stroke(); return;
-    }
-    ctx.beginPath(); ctx.arc(x, y, 4.4, 0, 7); ctx.fillStyle = kind === 'incoming' || kind === 'mobile' ? '#00b8d9' : '#2b2d42'; ctx.fill();
-    ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.stroke();
-  }
-  function arrowLine(ctx, x1, y1, x2, y2){
-    const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy) || 1, ux = dx/L, uy = dy/L;
-    const sx = x1 + ux*8, sy = y1 + uy*8, ex = x2 - ux*10, ey = y2 - uy*10;
-    ctx.setLineDash([6, 4]); ctx.strokeStyle = '#00a5c4'; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(ex, ey); ctx.stroke(); ctx.setLineDash([]);
-    ctx.fillStyle = '#00a5c4'; ctx.beginPath(); ctx.moveTo(ex + ux*9, ey + uy*9); ctx.lineTo(ex - uy*5.5, ey + ux*5.5); ctx.lineTo(ex + uy*5.5, ey - ux*5.5); ctx.closePath(); ctx.fill();
-  }
-
-  function capFor(side, oc){
-    const e = side === 'A' ? A : B, tg = target(e);
-    if (oc.mode === 'cov'){
-      const c = (side === 'A' ? oc.sA : oc.sB) + 2;
-      return `${e.s}: külső héj ${c}` + (c === tg ? ` ✔ ${NG[e.p]}-szerű` : '');
-    }
-    if (e === oc.hi){
-      const c = e.val + oc.nT;
-      return `${e.s}: külső héj ${c}` + (c === tg ? ` ✔ ${NG[e.p]}-szerű` : ` – még ${tg - c} kellene`);
-    }
-    if (oc.restLo > 0) return `${e.s}: még ${oc.restLo} elektront adna`;
-    return ngOK(e) ? `${e.s}: külső héj ${e.p === 2 ? 2 : 8} ✔ ${NG[e.p - 1]}-szerű` : `${e.s}: leadja a külső elektronokat`;
-  }
-
-  function octetNote(){
-    const oc = octetInfo(); if (!oc) return '';
-    const fA = freeCnt(atomSpec('A', oc)), fB = freeCnt(atomSpec('B', oc));
-    const freeLine = (fA + fB === 0)
-      ? 'Szabad (párosítatlan) elektron nincs: az atomok lezárták a vegyértékeiket.'
-      : `Szabad (párosítatlan) elektron – ezek még tudnak kötést kialakítani: <b>${A.s}</b>: ${fA}` + (A.s === B.s ? ' (mindkét atomnál)' : `, <b>${B.s}</b>: ${fB}`) + '.';
-    if (oc.mode === 'ion'){
-      const {hi, lo, need, nLo, nHi} = oc;
-      let s = `<br><br><b>${lo.s}</b>: mind a ${lo.val} külső elektronját leadja → ${lo.s}${chargeSup(lo.val)}` + (ngOK(lo) ? ` (${NG[lo.p - 1]}-szerű).` : '.');
-      s += `<br><b>${hi.s}</b>: ${hi.val} + ${need} = ${target(hi)} külső elektron → ${hi.s}${chargeSup(-need)} (${NG[hi.p]}-szerű) ✔.`;
-      s += `<br>Összesen ${nLo*lo.val} elektron költözik át (${nLo} ${lo.s} atomról ${nHi} ${hi.s} atomra), ezért az összetétel: <b>${lo.s}${sub(nLo)}${hi.s}${sub(nHi)}</b>.`;
-      return s + '<br>Szabad (párosítatlan) elektron nincs: minden ion lezárt külső héjú.';
-    }
-    const cA = oc.sA + 2, cB = oc.sB + 2, okA = cA === target(A), okB = cB === target(B);
-    const line = (e, s, c, ok) => `<b>${e.s}</b>: ${s} saját + 2 közös = ${c}` + (ok ? ` ✔ (${NG[e.p]}-szerű)` : '');
-    let s = '<br><br>' + (A.s === B.s ? line(A, oc.sA, cA, okA) + ' – mindkét atomnál.' : line(A, oc.sA, cA, okA) + '; ' + line(B, oc.sB, cB, okB) + '.');
-    s += '<br>' + freeLine;
-    if (!(okA && okB)) s += '<br>Itt még nem teli mindkét atom külső héja, ezért az atomok több elektronpárt is megosztanak (kettős vagy hármas kötés), vagy más atomokhoz is kapcsolódnak (pl. H₂O, CO₂).';
-    return s;
-  }
-
-  function mondd(){ return mondBase() + octetNote(); }
-  function mondBase(){
-    const hi = A.en >= B.en ? A : B, lo = A.en >= B.en ? B : A, d = f2(info.d);
-    if (A.s === B.s && info.type !== 'fem') return `Két egyforma atom! Mindkettő <b>pontosan egyformán</b> vonzza az elektronokat (a különbség ${d}), ezért <b>egyenlően osztoznak</b> rajtuk – az elektronok pont középen vannak.`;
-    switch(info.type){
-      case 'egyenlo': return `Mindkét atom <b>majdnem egyformán erősen</b> vonzza az elektronokat (a különbség csak ${d}). Ezért <b>egyenlően osztoznak</b> rajtuk – az elektronok pont középen vannak.`;
-      case 'polaris': if (info.fajans) return `A(z) ${lo.n} és a(z) ${hi.n} között a különbség (${d}) első ránézésre ionosat sejtetne, de a(z) <b>${lo.s}${chargeSup(lo.val)}</b> kicsi és nagy töltésű, ezért <b>erősen torzítja</b> (polarizálja) a(z) ${hi.s} elektronfelhőjét: az elektronok nem kerülnek át teljesen, a kötés <b>erősen poláris kovalens</b> jellegű. Ezért pl. az Al₂O₃ vízben nem oldódik, nagyon kemény és magas olvadáspontú – nem tipikus ionvegyület.`;
-        return `A(z) <b>${hi.n}</b> erősebben vonzza az elektronokat, mint a(z) <b>${lo.n}</b> (a különbség ${d}). Az elektronok osztoznak, de <b>közelebb kerülnek a(z) ${hi.s} atomhoz</b>. Ott egy kicsit negatív (δ−) lesz, a másik oldal kicsit pozitív (δ+).`;
-      case 'ionos': return `A(z) <b>${hi.n}</b> elektronegativitása sokkal nagyobb (a különbség ${d}), ezért <b>elviszi az elektront</b> a(z) ${lo.n} atomtól! A(z) ${lo.s} pozitív, a(z) ${hi.s} negatív ion lesz, és a plusz meg a mínusz összetapad, mint a mágnesek.`;
-      case 'fem': return `Mindkét atom <b>fém</b>, és egyik sem ragaszkodik az elektronjaihoz. Az elektronok elhagyják az atomokat, és <b>szabadon úsznak</b> köztük, ez tartja össze a fémet!`;
-    }
-  }
-
-  function drawAtoms(t){
-    const {ctx, w, h} = AT;
-    ctx.clearRect(0, 0, w, h); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    const oc0 = octetInfo();
-    if (info.type === 'fem') drawMetal(t);
-    else if (oc0 && oc0.mode === 'ion' && oc0.multi) drawCluster(t, oc0);
-    else drawPair(t);
-    drawRope();
-  }
-
-  // ---- Többatomos ionvegyület (pl. MgCl₂, Na₂O, AlF₃, Mg₃N₂): több kation / anion, atomonként az átadott elektronokkal ----
-  function drawCluster(t, oc){
-    const {ctx, w} = AT;
-    const {hi, lo, nLo, nHi, need} = oc;
-    const colOf = el => el === A ? CA : CB;
-    const rC = lo.r*1.05*.62, rA = hi.r*1.05*1.22, gap = 54;
-    const atoms = [];
-    const add = (type, x, y) => atoms.push({type, x, y, r: type === 'cat' ? rC : rA, el: type === 'cat' ? lo : hi, items: []});
-
-    // 1) elhelyezés (kiindulási méretben)
-    if (nLo === 1 || nHi === 1){                 // egy középső ion, körülötte a másik fajta
-      const ct = nLo === 1 ? 'cat' : 'an', n = nLo === 1 ? nHi : nLo;
-      const rc = ct === 'cat' ? rC : rA, ro = ct === 'cat' ? rA : rC, R = rc + ro + gap;
-      const start = n === 2 ? Math.PI : (n === 4 ? 0 : -Math.PI/2);
-      add(ct, 0, 0);
-      for (let k = 0; k < n; k++){ const th = start + k*2*Math.PI/n; add(ct === 'cat' ? 'an' : 'cat', R*Math.cos(th), R*Math.sin(th)*.85); }
-    } else {                                     // váltakozó sor (pl. Mg₃N₂)
-      const seq = [], first = nLo > nHi ? 'cat' : 'an', second = first === 'cat' ? 'an' : 'cat', total = nLo + nHi, step = rC + rA + gap;
-      for (let k = 0; k < total; k++) seq.push(k % 2 ? second : first);
-      seq.forEach((tp, k) => add(tp, (k - (total - 1)/2)*step, 0));
-    }
-
-    // 2) méretezés, hogy minden elférjen
-    let minx = 1e9, maxx = -1e9, miny = 1e9, maxy = -1e9;
-    atoms.forEach(a => { minx = Math.min(minx, a.x - a.r - 14); maxx = Math.max(maxx, a.x + a.r + 14); miny = Math.min(miny, a.y - a.r - 34); maxy = Math.max(maxy, a.y + a.r + 14); });
-    const bw = maxx - minx, bh = maxy - miny, s = Math.min(1, 520/bw, 190/bh);
-    const ox = w/2 - (minx + maxx)/2*s, oy = 22 + (190 - bh*s)/2 - miny*s;
-    atoms.forEach(a => { a.X = ox + a.x*s; a.Y = oy + a.y*s; a.R = a.r*s; });
-
-    // 3) az elektronok szétosztása: minden kation leadja a külső elektronjait, az anionok kiegészítik a héjukat
-    const cats = atoms.filter(a => a.type === 'cat'), ans = atoms.filter(a => a.type === 'an'), trs = [];
-    ans.forEach(a => a.got = 0);
-    let ai = 0;
-    cats.forEach(c => { for (let k = 0; k < lo.val; k++){ while (ans[ai].got >= need) ai++; ans[ai].got++; trs.push({c, a: ans[ai]}); } });
-    trs.forEach(tr => {
-      tr.ci = {kind:'ghost', ang: Math.atan2(tr.a.Y - tr.c.Y, tr.a.X - tr.c.X), tr};
-      tr.ai = {kind:'incoming', ang: Math.atan2(tr.c.Y - tr.a.Y, tr.c.X - tr.a.X), tr};
-      tr.c.items.push(tr.ci); tr.a.items.push(tr.ai);
-    });
-    const angDiff = (p, q) => Math.abs(Math.atan2(Math.sin(p - q), Math.cos(p - q)));
-    const sideAng = [0, Math.PI/2, Math.PI, 3*Math.PI/2];
-    atoms.forEach(a => {                         // 4 oldal × 2 hely (Lewis-szerű elrendezés)
-      const sides = [[], [], [], []];
-      a.items.forEach(it => {
-        let best = -1;
-        sides.forEach((sd, k) => { if (sd.length < 2 && (best < 0 || angDiff(sideAng[k], it.ang) < angDiff(sideAng[best], it.ang))) best = k; });
-        sides[best].push(it);
-      });
-      let own = a.type === 'an' ? hi.val : 0;
-      sides.forEach(sd => { while (sd.length < 2 && own > 0){ sd.push({kind:'own'}); own--; } });
-      a.spots = [];
-      sides.forEach((sd, k) => sd.forEach((it, idx) => {
-        const off = sd.length === 1 ? 0 : (idx ? 5.5 : -5.5), Rr = a.R + 9, th = sideAng[k];
-        it.p = [a.X + Rr*Math.cos(th) - off*Math.sin(th), a.Y + Rr*Math.sin(th) + off*Math.cos(th)];
-        a.spots.push(it);
-      }));
-    });
-
-    // 4) rajzolás: atomok, nyilak, elektronok
-    atoms.forEach(a => {
-      const c = colOf(a.el), g = ctx.createRadialGradient(a.X - a.R*.3, a.Y - a.R*.3, a.R*.1, a.X, a.Y, a.R);
-      g.addColorStop(0, c + 'ee'); g.addColorStop(1, c + '88');
-      ctx.beginPath(); ctx.arc(a.X, a.Y, a.R, 0, 7); ctx.fillStyle = g; ctx.fill(); ctx.strokeStyle = c; ctx.lineWidth = 3; ctx.stroke();
-      const lab = a.el.s + chargeSup(a.type === 'cat' ? lo.val : -need);
-      ctx.fillStyle = '#2b2d42'; ctx.font = `bold ${Math.round(Math.max(12, Math.min(20, a.R*.62)))}px system-ui`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(lab, a.X, a.Y);
-    });
-    trs.forEach(tr => arrowLine(ctx, tr.ci.p[0], tr.ci.p[1], tr.ai.p[0], tr.ai.p[1]));
-    atoms.forEach(a => a.spots.forEach(sp => drawDot(ctx, sp.p[0], sp.p[1], sp.kind === 'own' ? 'paired' : (sp.kind === 'incoming' ? 'incoming' : 'ghost'), t)));
-    trs.forEach((tr, k) => {
-      const u = smooth(((t/1500) + k*.17) % 1), x = lerp(tr.ci.p[0], tr.ai.p[0], u), y = lerp(tr.ci.p[1], tr.ai.p[1], u);
-      ctx.beginPath(); ctx.arc(x, y, 8, 0, 7); ctx.fillStyle = 'rgba(0,184,217,.25)'; ctx.fill();
-      ctx.beginPath(); ctx.arc(x, y, 5.2, 0, 7); ctx.fillStyle = '#00b8d9'; ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.8; ctx.stroke();
-    });
-
-    // 5) feliratok
-    const formula = `${lo.s}${sub(nLo)}${hi.s}${sub(nHi)}`;
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#2b2d42'; ctx.font = 'bold 15px system-ui';
-    ctx.fillText(`${nLo > 1 ? nLo + ' ' : ''}${lo.s}${chargeSup(lo.val)} + ${nHi > 1 ? nHi + ' ' : ''}${hi.s}${chargeSup(-need)}  →  ${formula}`, w/2, 232);
-    ctx.fillStyle = '#556'; ctx.font = '13px system-ui';
-    ctx.fillText(`${trs.length} elektron költözött át: ${lo.s} → ${hi.s}` + (lo.val > 1 ? ` (${lo.s} atomonként ${lo.val})` : ''), w/2, 250);
-    ctx.fillText(`${lo.s}${chargeSup(lo.val)}: ${ngOK(lo) ? NG[lo.p - 1] + '-szerű' : 'teli külső héj'}  ·  ${hi.s}${chargeSup(-need)}: ${NG[hi.p]}-szerű ✔`, w/2, 266);
-  }
-
-  function drawPair(t){
-    const {ctx, w} = AT;
-    const hiIsA = A.en >= B.en, hi = hiIsA ? A : B, lo = hiIsA ? B : A;
-    let ionic = smooth((info.d - 0.4) / 1.3);
-    if (info.type !== 'ionos') ionic = Math.min(ionic, info.fajans ? 0.4 : 0.55);   // kovalens kötésnél az elektronok sosem ugranak át teljesen
-    const oc = octetInfo(), ionMode = oc && oc.mode === 'ion';
-    const rHi = hi.r*1.05*(1 + 0.22*ionic), rLo = lo.r*1.05*(1 - 0.38*ionic);
-    const overlap = ((info.type === 'ionos' ? 0.5 : 0.3)*(1-ionic) - 0.04*ionic) * Math.min(rHi, rLo);
-    const dist = rHi + rLo - overlap + (ionMode ? 64*ionic : 0);   // ionos kötésnél hely az átmenő elektronnak
-    const cy = 135, ax = w/2 - dist/2, bx = w/2 + dist/2;
-    const ar = hiIsA ? rHi : rLo, br = hiIsA ? rLo : rHi;
-
-    const labA = ionMode ? A.s + chargeSup(hiIsA ? -oc.nT : oc.nT) : A.s;
-    const labB = ionMode ? B.s + chargeSup(hiIsA ? oc.nT : -oc.nT) : B.s;
-    const atom = (x, r, c, lab) => {
-      const g = ctx.createRadialGradient(x - r*.3, cy - r*.3, r*.1, x, cy, r);
-      g.addColorStop(0, c + 'ee'); g.addColorStop(1, c + '88');
-      ctx.beginPath(); ctx.arc(x, cy, r, 0, 7); ctx.fillStyle = g; ctx.fill();
-      ctx.strokeStyle = c; ctx.lineWidth = 3; ctx.stroke();
-      ctx.fillStyle = '#2b2d42'; ctx.font = `bold ${lab.length > 3 ? 17 : 22}px system-ui`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(lab, x, cy);
-    };
-    atom(ax, ar, CA, labA); atom(bx, br, CB, labB);
-
-    const hiX = hiIsA ? ax : bx, loX = hiIsA ? bx : ax, mid = (ax + bx)/2;
-    const hiR = hiIsA ? ar : br, loR = hiIsA ? br : ar;
-
-    // --- közös / úszkáló elektronok (kovalens kötés vagy ha nincs vegyérték-adat) ---
-    if (!ionMode){
-      const sh = info.fajans ? 0.4 : Math.min(1, info.d / 1.7);
-      const cx = ionic >= 0.999 ? hiX : lerp(mid, hiX, (info.type === 'ionos' ? 0.85 : 0.6)*sh);
-      const wx = lerp(Math.max(6, overlap)*0.55 + 10, hiR*0.62, ionic), wy = lerp(Math.min(ar, br)*0.55, hiR*0.62, ionic);
-      const cg = ctx.createRadialGradient(cx, cy, 2, cx, cy, Math.max(wx, wy)*1.5 + 8);
-      cg.addColorStop(0, 'rgba(0,184,217,.45)'); cg.addColorStop(1, 'rgba(0,184,217,0)');
-      ctx.fillStyle = cg; ctx.beginPath(); ctx.ellipse(cx, cy, wx*1.6 + 8, wy*1.5 + 8, 0, 0, 7); ctx.fill();
-      for (let k = 0; k < 2; k++){          // <<< a két úszkáló (közös) elektron
-        const ph = k*Math.PI + (k ? .5 : 0);
-        drawDot(ctx, cx + wx*Math.cos(t/420*(1 + k*.17) + ph), cy + wy*Math.sin(t/330*(1 + k*.13) + ph), 'mobile', t);
-      }
-    }
-
-    // --- saját vegyértékelektronok, szabad elektronok, elektronátmenet ---
-    if (oc){
-      const pA = atomSpec('A', oc).map(s => ({...s, p: sidePos(ax, cy, ar, 0, s.side, s.slot, s.tot)}));
-      const pB = atomSpec('B', oc).map(s => ({...s, p: sidePos(bx, cy, br, Math.PI, s.side, s.slot, s.tot)}));
-      let paths = [];
-      if (ionMode){
-        const loP = (hiIsA ? pB : pA).filter(s => s.kind === 'ghost').sort((a, b) => a.p[1] - b.p[1]);
-        const hiP = (hiIsA ? pA : pB).filter(s => s.kind === 'incoming').sort((a, b) => a.p[1] - b.p[1]);
-        loP.forEach((g, k) => { if (hiP[k]) paths.push([g.p, hiP[k].p]); });
-        paths.forEach(([p0, p2]) => arrowLine(ctx, p0[0], p0[1], p2[0], p2[1]));
-        if (paths.length){
-          const [p0, p2] = paths[0];
-          ctx.fillStyle = '#00829b'; ctx.font = 'bold 15px system-ui'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-          ctx.fillText(oc.nT > 1 ? oc.nT + ' e⁻' : 'e⁻', (p0[0] + p2[0])/2, Math.min(p0[1], p2[1]) - 14);
-        }
-      }
-      [...pA, ...pB].forEach(s => drawDot(ctx, s.p[0], s.p[1], s.kind, t));
-      paths.forEach(([p0, p2], k) => {            // az átmenő elektron: vándorol az üres helyről az új helyére
-        const u = smooth(((t/1500) + k*0.3) % 1), x = lerp(p0[0], p2[0], u), y = lerp(p0[1], p2[1], u);
-        ctx.beginPath(); ctx.arc(x, y, 8, 0, 7); ctx.fillStyle = 'rgba(0,184,217,.25)'; ctx.fill();
-        ctx.beginPath(); ctx.arc(x, y, 5.2, 0, 7); ctx.fillStyle = '#00b8d9'; ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.8; ctx.stroke();
-      });
-
-      // feliratok: külső héj + szabad elektronok
-      ctx.font = 'bold 13px system-ui'; ctx.textBaseline = 'middle';
-      const fa = freeCnt(atomSpec('A', oc)), fb = freeCnt(atomSpec('B', oc));
-      const fText = f => f > 0 ? `szabad e⁻: ${f} (még köthet)` : 'nincs szabad e⁻';
-      ctx.fillStyle = CA_T; ctx.textAlign = 'right'; ctx.fillText(capFor('A', oc), w/2 - 8, 224); ctx.fillText(fText(fa), w/2 - 8, 241);
-      ctx.fillStyle = CB_T; ctx.textAlign = 'left'; ctx.fillText(capFor('B', oc), w/2 + 8, 224); ctx.fillText(fText(fb), w/2 + 8, 241);
-      ctx.textAlign = 'center';
-    }
-
-    // --- töltések és magyarázó szöveg ---
-    const lab = (x, r, txt, c) => { ctx.fillStyle = c; ctx.font = 'bold 26px system-ui'; ctx.fillText(txt, x, cy - r - 36); };
-    ctx.font = '15px system-ui'; ctx.fillStyle = '#556'; ctx.textBaseline = 'middle';
-    if (info.type === 'ionos'){
-      if (!ionMode){ lab(hiX, hiR, '−', COL.ionos); lab(loX, loR, '+', COL.ionos); }
-      ctx.fillStyle = '#556'; ctx.font = '15px system-ui';
-      ctx.fillText(ionMode ? `${lo.s} → ${hi.s}: ${oc.nT} elektron költözött át` : 'az elektron átköltözött', w/2, 262);
-    } else if (info.type === 'polaris'){
-      lab(hiX, hiR, 'δ−', COL.polaris); lab(loX, loR, 'δ+', COL.polaris);
-      ctx.font = '15px system-ui'; ctx.fillStyle = '#556'; ctx.fillText('a közös elektronok közelebb vannak a(z) ' + hi.s + ' atomhoz', w/2, 262);
-    } else ctx.fillText('a közös elektronok pont középen vannak', w/2, 262);
-  }
-
-  const swim = Array.from({length: 60}, () => ({x: 90 + Math.random()*380, y: 30 + Math.random()*190, vx: Math.random()-.5, vy: Math.random()-.5}));
-  function drawMetal(t){
-    const {ctx, w} = AT;
-    const cols = 5, rows = 3, gap = 78, x0 = w/2 - (cols-1)*gap/2, y0 = 62, same = A.s === B.s;
-    const bx = x0 - 46, by = y0 - 46, bw = (cols-1)*gap + 92, bh = (rows-1)*gap + 92;
-    ctx.fillStyle = 'rgba(0,184,217,.2)'; ctx.beginPath(); ctx.roundRect(bx, by, bw, bh, 22); ctx.fill();
-    for (const e of swim){
-      e.vx += (Math.random()-.5)*.3; e.vy += (Math.random()-.5)*.3;
-      const sp = Math.hypot(e.vx, e.vy); if (sp > 1.6){ e.vx *= 1.6/sp; e.vy *= 1.6/sp; }
-      e.x += e.vx; e.y += e.vy;
-      if (e.x < bx + 8){ e.x = bx + 8; e.vx *= -1; } if (e.x > bx + bw - 8){ e.x = bx + bw - 8; e.vx *= -1; }
-      if (e.y < by + 8){ e.y = by + 8; e.vy *= -1; } if (e.y > by + bh - 8){ e.y = by + bh - 8; e.vy *= -1; }
-      ctx.beginPath(); ctx.arc(e.x, e.y, 3.6, 0, 7); ctx.fillStyle = '#00b8d9'; ctx.fill();
-    }
-    for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++){
-      const el = ((i + j) % 2 === 0 || same) ? A : B, c = el === A ? CA : CB;
-      const r = Math.max(17, Math.min(26, el.r*0.55)), x = x0 + i*gap, y = y0 + j*gap;
-      ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fillStyle = c + 'cc'; ctx.fill(); ctx.strokeStyle = c; ctx.lineWidth = 3; ctx.stroke();
-      ctx.fillStyle = '#2b2d42'; ctx.font = 'bold 14px system-ui'; ctx.fillText(el.s + '⁺', x, y);
-    }
-    ctx.fillStyle = '#556'; ctx.font = '15px system-ui'; ctx.fillText('a pozitív fématomok között szabadon úsznak az elektronok', w/2, 236);
-  }
-
-  // az elektronvonzó erő összehasonlítása: nyilak hossza ~ elektronegativitás
-  function drawRope(){
-    const {ctx, w} = AT, y = 306;
-    ctx.fillStyle = '#2b2d42'; ctx.font = 'bold 15px system-ui'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText('Elektronegativitás: melyik vonzza jobban az elektront?', w/2, 282);
-    const arrow = (x, dir, len, c) => {
-      ctx.strokeStyle = c; ctx.fillStyle = c; ctx.lineWidth = 6; ctx.lineCap = 'round';
-      ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + dir*len, y); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(x + dir*(len + 8), y); ctx.lineTo(x + dir*(len - 8), y - 11); ctx.lineTo(x + dir*(len - 8), y + 11); ctx.closePath(); ctx.fill();
-    };
-    const la = A.en*30, lb = B.en*30;
-    arrow(w/2 - 4, -1, la, CA); arrow(w/2 + 4, 1, lb, CB);
-    ctx.fillStyle = '#2b2d42'; ctx.font = 'bold 15px system-ui';
-    ctx.fillText(A.s, w/2 - 4 - la - 22, y); ctx.fillText(B.s, w/2 + 4 + lb + 22, y);
-    ctx.fillStyle = '#556'; ctx.font = '13px system-ui';
-    ctx.fillText('hosszabb nyíl = nagyobb elektronegativitás', w/2, 337);
-  }
-
-  // ---- Elektronegativitás-háromszög (van Arkel–Ketelaar): x = átlagos EN, y = EN-különbség, színátmenetesen ----
   const TRI_V = {fem:[0.7, 0], kov:[4, 0], ion:[2.35, 3.3]};          // a háromszög három csúcsa
   const TRI_C = {fem:[0, 215, 255], kov:[238, 24, 36], ion:[255, 226, 0]};
   let triBg = null;
@@ -697,7 +327,6 @@
     document.getElementById('enB').textContent = f2(B.en);
     document.getElementById('dEN').textContent = f2(info.d);
     const bd = document.getElementById('badge'); bd.textContent = NEV[info.type]; bd.style.background = COL[info.type];
-    document.getElementById('mondd').innerHTML = mondd();
     for (const s in cells) cells[s].classList.remove('selA', 'selB');
     cells[A.s].classList.add('selA'); cells[B.s].classList.add('selB');
     document.getElementById('slotAt').textContent = `${A.s} – ${A.n}`;
@@ -708,7 +337,6 @@
     drawBar(); drawTri();
   }
   update();
-  (function frame(t){ drawAtoms(t); requestAnimationFrame(frame); })(0);
 })();
 </script>
 </body>
